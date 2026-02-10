@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JanSamadhan | Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css">
+
+<style>
+body {
+  font-family: Poppins;
+  background: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTu-9ELyW_Xv5RpZz9C7H2ntqI3Aw1ivJPnxA&s.png") center/cover no-repeat;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login__form {
+  background: rgba(0,0,0,0.6);
+  padding: 2rem;
+  border-radius: 1rem;
+  width: 380px;
+  color: white;
+}
+
+.login__box {
+  display: flex;
+  align-items: center;
+  border: 2px solid white;
+  border-radius: 30px;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.login__box input {
+  background: none;
+  border: none;
+  outline: none;
+  color: white;
+  width: 100%;
+}
+
+button {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+a { color: white; cursor: pointer; }
+</style>
+</head>
+
+<body>
+
+<form class="login__form" id="authForm">
+  <h2 id="formTitle">Login</h2>
+
+  <div class="login__box">
+    <input type="email" id="email" placeholder="Email" required>
+  </div>
+
+  <div class="login__box">
+    <input type="password" id="password" placeholder="Password" required>
+  </div>
+
+  <button type="submit">Submit</button>
+
+  <p id="toggleText">
+    Don't have an account? <a onclick="toggleForm()">Register</a>
+  </p>
+</form>
+
+<script>
+let isLogin = true;
+
+function toggleForm() {
+  isLogin = !isLogin;
+  document.getElementById("formTitle").innerText = isLogin ? "Login" : "Register";
+  document.getElementById("toggleText").innerHTML =
+    isLogin
+    ? `Don't have an account? <a onclick="toggleForm()">Register</a>`
+    : `Already registered? <a onclick="toggleForm()">Login</a>`;
+}
+
+document.getElementById("authForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  if (isLogin) {
+    const user = users.find(u => u.email === email && u.password === password);
+
+    if (user) {
+      localStorage.setItem("loggedInUser", JSON.stringify(user));
+      window.location.href = "index.html";
+    } else {
+      alert("User not registered or wrong password");
+    }
+
+  } else {
+    if (users.some(u => u.email === email)) {
+      alert("User already exists");
+      return;
+    }
+
+    users.push({ email, password });
+    localStorage.setItem("users", JSON.stringify(users));
+    alert("Registration successful! Please login.");
+    toggleForm();
+  }
+});
+</script>
+
+</body>
+</html>

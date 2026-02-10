@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Citizen Leaderboard — JanSamadhan</title>
+
+
+<style>
+:root {
+  --primary:#ff6b35;
+  --secondary:#004e89;
+  --accent:#1a659e;
+  --light:#f8f9fa;
+  --white:#ffffff;
+  --shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+body {
+  font-family: Segoe UI;
+  background: var(--light);
+  margin:0;
+}
+
+/* Navbar */
+.navbar {
+  background:white;
+  box-shadow:var(--shadow);
+  padding:1rem 2rem;
+  font-size:1.4rem;
+  font-weight:700;
+  color:var(--primary);
+}
+
+/* Card */
+.card {
+  max-width:900px;
+  margin:40px auto;
+  background:white;
+  border-radius:15px;
+  box-shadow:var(--shadow);
+  padding:30px;
+}
+
+.title {
+  text-align:center;
+  font-size:1.8rem;
+  color:var(--secondary);
+  margin-bottom:20px;
+}
+
+/* Table */
+table {
+  width:100%;
+  border-collapse:collapse;
+}
+
+th, td {
+  padding:14px;
+  text-align:left;
+}
+
+th {
+  background:var(--secondary);
+  color:white;
+}
+
+tr:nth-child(even) {
+  background:#f2f2f2;
+}
+
+.rank {
+  font-size:1.2rem;
+  font-weight:bold;
+}
+
+.badge {
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:0.8rem;
+  font-weight:600;
+}
+
+.gold { background:gold; }
+.silver { background:silver; }
+.bronze { background:#cd7f32; color:white; }
+
+.points {
+  font-weight:700;
+  color:var(--primary);
+}
+
+/* Button */
+.btn {
+  background:var(--primary);
+  color:white;
+  border:none;
+  padding:12px 18px;
+  border-radius:10px;
+  cursor:pointer;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">🏛️ JanSamadhan — Citizen Leaderboard</div>
+
+<div class="card">
+  <div class="title">🏆 Top Civic Contributors</div>
+
+  <table id="leaderboardTable">
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Name</th>
+        <th>Reports</th>
+        <th>Points</th>
+        <th>Badge</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <button class="btn" onclick="addDummyData()">+ Add Demo Users</button>
+</div>
+
+<script>
+/* Demo data storage */
+if (!localStorage.users) {
+  localStorage.users = JSON.stringify([]);
+}
+
+function loadLeaderboard() {
+  let users = JSON.parse(localStorage.users);
+
+  users.sort((a,b)=>b.points-a.points);
+
+  let tbody = document.querySelector("#leaderboardTable tbody");
+  tbody.innerHTML = "";
+
+  users.forEach((u,i)=>{
+    let badge = "";
+    if(i==0) badge = '<span class="badge gold">Gold</span>';
+    else if(i==1) badge = '<span class="badge silver">Silver</span>';
+    else if(i==2) badge = '<span class="badge bronze">Bronze</span>';
+
+    tbody.innerHTML += `
+      <tr>
+        <td class="rank">#${i+1}</td>
+        <td>${u.name}</td>
+        <td>${u.reports}</td>
+        <td class="points">${u.points}</td>
+        <td>${badge}</td>
+      </tr>`;
+  });
+}
+
+/* Demo generator */
+function addDummyData() {
+  let users = [
+    {name:"Amit", reports:12, points:180},
+    {name:"Sneha", reports:9, points:140},
+    {name:"Ravi", reports:7, points:110},
+    {name:"Priya", reports:5, points:80},
+    {name:"Karan", reports:4, points:60}
+  ];
+  localStorage.users = JSON.stringify(users);
+  loadLeaderboard();
+}
+
+loadLeaderboard();
+</script>
+
+</body>
+</html>
